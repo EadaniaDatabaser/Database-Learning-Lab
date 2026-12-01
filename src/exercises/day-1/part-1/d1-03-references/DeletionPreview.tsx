@@ -13,7 +13,12 @@ export function LibraryDeletionPreview({ strategy }: { strategy: string }) {
 }
 
 export function CartDeletionPreview({ strategy }: { strategy: string }) {
-  const cart = strategy === 'reject' ? [[700, 'Indkøbskurv']] : []
-  const items = strategy === 'delete-items' ? [] : strategy === 'null' ? [[null, 401, 1], [null, 402, 2]] : [[700, 401, 1], [700, 402, 2]]
-  return <div className="triple-tables deletion-preview"><div><h3>Kurv</h3><DataTable headers={['CartID','Status']} rows={cart}/></div><div><h3>Kurv-indhold</h3><DataTable headers={['CartID','ProductID','Quantity']} rows={items}/></div><div><h3>Products · bevares</h3><DataTable headers={['ProductID','Title']} rows={products.map(p=>[p.productId,p.title])}/></div></div>
+  const initialCart = [[700, 'Forladt indkøbskurv']]
+  const initialItems = [[700, 401, 1], [700, 402, 2]]
+  const cart = strategy === 'reject' ? initialCart : []
+  const items = strategy === 'delete-items' ? [] : strategy === 'null' ? [[null, 401, 1], [null, 402, 2]] : initialItems
+  return <div className="exercise-stack deletion-preview">
+    <div><h3>Før handlingen</h3><div className="triple-tables"><div><h3>Cart</h3><DataTable headers={['CartID','Status']} rows={initialCart}/></div><div><h3>CartItems</h3><DataTable headers={['CartID','ProductID','Quantity']} rows={initialItems}/></div><div><h3>Products</h3><DataTable headers={['ProductID','Title']} rows={products.map(product=>[product.productId,product.title])}/></div></div></div>
+    {strategy && <div><h3>Efter handlingen</h3><div className="triple-tables"><div><h3>Cart</h3><DataTable headers={['CartID','Status']} rows={cart}/></div><div><h3>CartItems</h3><DataTable headers={['CartID','ProductID','Quantity']} rows={items}/></div><div><h3>Products · bevares</h3><DataTable headers={['ProductID','Title']} rows={products.map(product=>[product.productId,product.title])}/></div></div></div>}
+  </div>
 }

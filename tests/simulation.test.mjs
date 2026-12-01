@@ -10,7 +10,6 @@ import {
   savePlayer,
   startApplication,
   stopApplication,
-  transferItem,
   writeSnapshot,
 } from '../src/exercises/shared/simulation.ts'
 import { readProgress, writeProgress } from '../src/progress/storage.ts'
@@ -65,7 +64,7 @@ describe('persistence simulation', () => {
   })
 })
 
-describe('references and transactions', () => {
+describe('references', () => {
   it('detects invalid references and duplicate active loans for a physical book', () => {
     const members = [{ memberId: 1, name: 'Anna' }]
     const books = [{ bookId: 4, title: 'Dune' }]
@@ -81,12 +80,6 @@ describe('references and transactions', () => {
     assert.equal(classifyRepeatedFact([{ order: 101, price: 899 }, { order: 102, price: 1099 }], 'order', 'price'), 0)
   })
 
-  it('shows loss and duplication in partial moves, and rollback in an atomic move', () => {
-    assert.equal(transferItem('inventory', true, false), 'lost')
-    assert.equal(transferItem('inventory', false, false), 'stash')
-    assert.equal(transferItem('inventory', true, true), 'inventory')
-    assert.equal(transferItem('inventory', false, true), 'stash')
-  })
 })
 
 describe('local progress storage', () => {

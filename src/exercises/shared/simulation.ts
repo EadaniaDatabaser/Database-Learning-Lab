@@ -39,10 +39,3 @@ export function classifyRepeatedFact<T extends Record<string, string | number>>(
   if (!hasRedundancy) return 0
   return repeated.some(values => values.size > 1) ? 2 : 1
 }
-
-export type ItemLocation = 'inventory' | 'stash' | 'lost' | 'both'
-export function transferItem(start: ItemLocation, failBetweenSteps: boolean, atomic: boolean): ItemLocation {
-  if (atomic) return failBetweenSteps ? start : start === 'inventory' ? 'stash' : 'inventory'
-  if (start === 'inventory') return failBetweenSteps ? 'lost' : 'stash'
-  return failBetweenSteps ? 'both' : 'inventory'
-}

@@ -1,31 +1,19 @@
 # Database Learning Lab
 
-Interaktive, dansksprogede databaseøvelser til datamatikeruddannelsens andet semester. Første version dækker Dag 1, del 1: data og datalagring.
+Interaktive databaseøvelser på dansk. Projektet er under udvikling; lige nu indeholder det den første del med fire øvelser om data, datalagring, redundans, referencer og forespørgsler.
 
-## Teknologi
+## Brug projektet lokalt
 
-- React og TypeScript
-- Vite til lokal udvikling og statisk build
-- Node.js' indbyggede test-runner til simulationstests
-- Hash-baseret navigation, så direkte scenarielinks virker på GitHub Pages
-- LocalStorage til lokal progression; øvelserne kræver ingen server eller database
-
-## Forudsætninger
-
-- Node.js 24 LTS (eller en kompatibel version angivet i `package.json`)
-- npm, som følger med Node.js
-- Git
-
-## Kør lokalt
+Du skal have Node.js og npm installeret. Åbn projektmappen i en terminal og kør:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Første `npm install` henter dependencies og opretter `package-lock.json`. Commit lockfilen til Git, så lokale installationer og CI bruger de samme afhængighedsversioner. Vite viser adressen til udviklingsserveren i terminalen.
+Terminalen viser adressen til den lokale side. Gemmer du ændringer i koden, opdaterer siden normalt automatisk.
 
-## Kvalitetstjek og production build
+For at kontrollere eller bygge projektet lokalt:
 
 ```bash
 npm run lint
@@ -34,28 +22,26 @@ npm run build
 npm run preview
 ```
 
-`npm run preview` viser den færdige statiske build lokalt.
+`npm run lint` kører TypeScript-kontrollen. `npm test` kører tests af simulationernes regler. `npm run build` laver den færdige hjemmeside i mappen `dist`, og `npm run preview` viser den build lokalt.
 
-## GitHub Pages
+## GitHub Pages og workflows
 
-1. Opret et offentligt repository med navnet `databaser` i den relevante organization, og push projektet til repositoryets `main`-branch.
-2. Åbn repositoryets **Settings → Pages**.
-3. Vælg **GitHub Actions** som build and deployment source.
-4. Workflowet `.github/workflows/deploy.yml` kører lint, tests og build ved push til `main`, før det deployer build-artifactet.
-5. Når kørslen er grøn, findes adressen under **Settings → Pages**. For repositoryet `databaser` vil den normalt være `https://ORGANIZATION.github.io/databaser/`.
+Siden er allerede sat op på [GitHub Pages](https://eadaniadatabaser.github.io/Database-Learning-Lab/). Når der pushes til `main`, starter GitHub Actions automatisk to workflows:
 
-CI kører også ved pull requests til `main`. Ingen repository eller remote oprettes automatisk af projektet.
+- **CI** kontrollerer TypeScript, kører tests og bygger siden. Et grønt resultat betyder, at disse kontroller er bestået. CI udgiver ikke siden.
+- **Deploy to GitHub Pages** kører de samme kontroller, pakker den byggede side fra `dist` og udgiver den på Pages. Et grønt resultat betyder, at udgivelsen er gennemført. Et rødt resultat betyder, at et trin fejlede; åbn workflowkørslen under fanen **Actions** for at se hvilket trin og fejlbeskeden.
 
-## Tilføj en øvelse
+Efter et push kan der gå et øjeblik, før den nye version vises på Pages. Workflowet kan også startes manuelt fra **Actions** med `workflow_dispatch`.
 
-1. Opret en øvelsesmappe under `src/exercises/day-N/part-N/`.
-2. Implementér øvelsens domænelogik separat fra dens visning, hvor det er praktisk.
-3. Tilføj metadata og scenarier i `src/curriculum.ts`.
-4. Tilføj en renderer i `src/app/Exercise.tsx`.
-5. Brug genbrugelige komponenter fra `src/components/`, og registrér gennemførelse med den eksisterende progressionsfunktion.
-6. Tilføj tests for simulationens regler og gennemførelseskriterier.
-7. Opdatér den pædagogiske reference i `docs/`.
+## Projektets indhold
 
-## Projektstruktur
+Øvelserne er en statisk webapp uden backend eller ekstern database. Progression gemmes lokalt i browseren. Direkte links til øvelser bruger hash-navigation, så de virker på GitHub Pages.
 
-Se [arkitekturbeskrivelsen](docs/architecture.md) og [undervisningsspecifikationen](docs/day-1-part-1.md).
+- `src/app/` indeholder appens visning og navigation.
+- `src/curriculum.ts` registrerer øvelser og scenarier.
+- `src/exercises/` indeholder øvelsernes brugerflade og simulationer.
+- `src/components/` indeholder genbrugelige UI-komponenter.
+- `tests/` indeholder tests.
+- `docs/` indeholder undervisningsspecifikationen og arkitekturdetaljer.
+
+Se [specifikationen for den første del](docs/day-1-part-1.md) og [arkitekturbeskrivelsen](docs/architecture.md).
