@@ -13,3 +13,11 @@ html{font-size:120%}
 @media(max-width:936px){.reset-actions{margin-top:0.875rem}.reset-actions .reset-current{margin-top:0}}
 
 .highlight-cell{background:#63d5ce20!important;color:var(--cyan);font-weight:700}
+/* Keep the long exercise list reachable while the progress footer stays visible. */
+.sidebar{overflow:hidden}
+.section-navigation{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sidebar-bottom{flex-shrink:0}
+.scenario-top-controls{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin:.75rem 0 1.15rem}
+.scenario-top-controls a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.55rem}
+.scenario-footer{justify-content:flex-start}
+@media(max-width:600px){.scenario-top-controls{margin:.5rem 0 1rem}.scenario-top-controls a{font-size:.78rem;padding:.55rem .65rem}}
