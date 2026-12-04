@@ -1,6 +1,6 @@
 # Database Learning Lab
 
-Interaktive databaseøvelser på dansk. Del 1 introducerer data, datalagring, redundans, referencer og forespørgsler. Del 2 bygger et ER-diagram for FestivalManager ud fra en kravspecifikation.
+Interaktive databaseøvelser på dansk. Dag 1 introducerer data, datalagring og ER-modellering for FestivalManager. Dag 2 omsætter FestivalManager-modellen til et logisk databaseskema og undersøger normalisering op til tredje normalform.
 
 ## Brug projektet lokalt
 
@@ -44,4 +44,4 @@ Efter et push kan der gå et øjeblik, før den nye version vises på Pages. Wor
 - `tests/` indeholder tests.
 - `docs/` indeholder undervisningsspecifikationen og arkitekturdetaljer.
 
-Se [specifikationen for den første del](docs/day-1-part-1.md), [specifikationen for ER-modelleringen](docs/day-1-part-2.md) og [arkitekturbeskrivelsen](docs/architecture.md).
+Se [specifikationen for dag 1, del 1](docs/day-1-part-1.md), [specifikationen for ER-modelleringen](docs/day-1-part-2.md), [specifikationen for dag 2, del 1](docs/day-2-part-1.md), [normaliseringssektionen for dag 2](docs/day-2-part-2.md) og [arkitekturbeskrivelsen](docs/architecture.md).

@@ -26,7 +26,7 @@ function lineBetween(start: Point, end: Point, className = 'er-line') {
   return <line key={`${start.x}-${start.y}-${end.x}-${end.y}-${className}`} x1={start.x} y1={start.y} x2={end.x} y2={end.y} className={className}/>
 }
 
-export function ERDiagram({ model, title = 'FestivalManager · ER-diagram', focusEntity, highlightRelation, highlightAttributes = [], highlightEntities = [] }: { model: ERModel; title?: string; focusEntity?: EntityId; highlightRelation?: RelationId; highlightAttributes?: AttributeId[]; highlightEntities?: EntityId[] }) {
+export function ERDiagram({ model, title = 'FestivalManager · ER-diagram', focusEntity, highlightRelation, highlightAttributes = [], highlightEntities = [], fitViewport = false }: { model: ERModel; title?: string; focusEntity?: EntityId; highlightRelation?: RelationId; highlightAttributes?: AttributeId[]; highlightEntities?: EntityId[]; fitViewport?: boolean }) {
   const [zoom, setZoom] = useState(1)
   const [isPanning, setIsPanning] = useState(false)
   const dragStart = useRef<{ x: number; y: number; scrollLeft: number; scrollTop: number } | null>(null)
@@ -109,8 +109,8 @@ export function ERDiagram({ model, title = 'FestivalManager · ER-diagram', focu
 
   return <section className="panel er-diagram-panel" aria-label={title}>
     <div className="er-panel-header"><div><h2>{title}</h2><p className="muted">Chen-notation · blå: entitet · gul: attribut · turkis: relation · lilla: kardinalitet og deltagelse. Træk i diagrammet for at panorere.</p></div><div className="er-diagram-controls"><button className="icon-button" onClick={() => setZoom(value => Math.max(0.7, +(value - 0.1).toFixed(2)))} aria-label="Zoom ud"><Minus size={16}/></button><span>{Math.round(zoom * 100)}%</span><button className="icon-button" onClick={() => setZoom(value => Math.min(2, +(value + 0.1).toFixed(2)))} aria-label="Zoom ind"><Plus size={16}/></button><button className="icon-button" onClick={() => setZoom(1)} aria-label="Tilpas til tegnefeltets bredde" title="Tilpas til bredden"><Scan size={16}/></button></div></div>
-    <div className={`er-diagram-viewport ${isPanning ? 'is-panning' : ''}`} aria-label="Diagramområde; træk for at panorere" onPointerDown={beginPan} onPointerMove={movePan} onPointerUp={endPan} onPointerCancel={endPan}>
-      <svg className="er-diagram-svg" viewBox={focusEntity ? entityViewBoxes[focusEntity] : viewBox} style={{ width: `${zoom * 100}%`, height: 'auto' }} role="img" aria-label={title}>
+    <div className={`er-diagram-viewport ${isPanning ? 'is-panning' : ''} ${fitViewport ? 'er-fit-viewport' : ''}`} aria-label="Diagramområde; træk for at panorere" onPointerDown={beginPan} onPointerMove={movePan} onPointerUp={endPan} onPointerCancel={endPan}>
+      <svg className="er-diagram-svg" viewBox={focusEntity ? entityViewBoxes[focusEntity] : viewBox} style={{ width: `${zoom * 100}%`, height: fitViewport ? `${zoom * 100}%` : 'auto' }} role="img" aria-label={title}>
         <title>{title}</title>
         {visibleRelations.flatMap(relation => [relationLine(relation, 'left'), relationLine(relation, 'right')])}
         {relationAttempts.map(([relation, attempt], index) => renderRelationAttempt(relation, attempt, index))}

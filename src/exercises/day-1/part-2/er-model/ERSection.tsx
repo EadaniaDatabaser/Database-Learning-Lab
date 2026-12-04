@@ -299,7 +299,7 @@ export function ERSection(props: Props) {
           {props.isComplete && <div className="er-scenario-completion" role="status"><b>Scenariet er gennemført</b><span>Diagrammet viser ændringerne fra dette trin. Du kan stadig rette modellen og vende tilbage til tidligere trin.</span></div>}
         </div>
       </div>
-      <div className="er-section-diagram"><ERDiagram model={model} title={sectionName} focusEntity={focusEntity} highlightRelation={highlightRelation} highlightAttributes={highlightAttributes} highlightEntities={highlightEntities}/></div>
+      <div className="er-section-diagram"><ERDiagram model={model} title={sectionName} focusEntity={focusEntity} highlightRelation={highlightRelation} highlightAttributes={highlightAttributes} highlightEntities={highlightEntities} fitViewport/></div>
     </div>
   </div>
 }
